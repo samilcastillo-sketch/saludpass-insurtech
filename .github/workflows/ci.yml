@@ -1,0 +1,58 @@
+name: SaludPass CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  backend-dotnet:
+    name: Build & Test (.NET 8)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore SaludPass.sln
+
+      - name: Build solution (Release)
+        run: dotnet build SaludPass.sln --configuration Release --no-restore
+
+      - name: Run automated tests
+        run: dotnet test SaludPass.sln --configuration Release --no-build --verbosity normal --logger "trx;LogFileName=test-results.trx"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dotnet-test-results
+          path: "**/test-results.trx"
+
+  mobile-expo-config:
+    name: Validate Mobile TypeScript Config
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/mobile-expo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies and typecheck
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck

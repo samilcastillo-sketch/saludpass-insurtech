@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: saludpass-postgres
+    environment:
+      POSTGRES_DB: saludpass
+      POSTGRES_USER: saludpass_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-SaludPassDev2026!}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saludpass_user -d saludpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: src/backend-dotnet/Dockerfile
+    container_name: saludpass-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Database__Provider: PostgreSQL
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=saludpass;Username=saludpass_user;Password=${POSTGRES_PASSWORD:-SaludPassDev2026!}
+      Jwt__Issuer: SaludPass.Api
+      Jwt__Audience: SaludPass.Mobile
+      Jwt__SecretKey: ${JWT_SECRET_KEY:-DEV_ONLY_REPLACE_IN_PROD_SaludPass_SuperSecretKey_2026_Min32Chars!}
+      SeedDemoUsers: "true"
+    ports:
+      - "5080:8080"
+
+volumes:
+  pgdata:

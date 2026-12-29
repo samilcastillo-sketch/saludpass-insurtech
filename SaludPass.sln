@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{BD810B4B-FF71-4269-B6F6-0F2E683550F1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend-dotnet", "backend-dotnet", "{CCBB29B3-C46A-4AC8-B704-8B332AFA2C76}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaludPass.Domain", "src\backend-dotnet\SaludPass.Domain\SaludPass.Domain.csproj", "{B4F819B6-FD19-40FC-B8C2-98FC5FAE8668}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaludPass.Application", "src\backend-dotnet\SaludPass.Application\SaludPass.Application.csproj", "{2F464D99-6936-4247-A61E-AD4F3311D709}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaludPass.Infrastructure", "src\backend-dotnet\SaludPass.Infrastructure\SaludPass.Infrastructure.csproj", "{13C4AFAE-30A1-4F32-9920-84C512C12ADE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaludPass.Api", "src\backend-dotnet\SaludPass.Api\SaludPass.Api.csproj", "{E3B4E2E9-1877-41AA-B979-F982219FD92F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F3F96E15-D0F4-486F-B2AA-2F802346180C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaludPass.Tests", "tests\SaludPass.Tests\SaludPass.Tests.csproj", "{4D5A7415-A115-4FB7-BEDA-194981253DCE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B4F819B6-FD19-40FC-B8C2-98FC5FAE8668}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4F819B6-FD19-40FC-B8C2-98FC5FAE8668}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4F819B6-FD19-40FC-B8C2-98FC5FAE8668}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4F819B6-FD19-40FC-B8C2-98FC5FAE8668}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F464D99-6936-4247-A61E-AD4F3311D709}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F464D99-6936-4247-A61E-AD4F3311D709}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F464D99-6936-4247-A61E-AD4F3311D709}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F464D99-6936-4247-A61E-AD4F3311D709}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13C4AFAE-30A1-4F32-9920-84C512C12ADE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13C4AFAE-30A1-4F32-9920-84C512C12ADE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13C4AFAE-30A1-4F32-9920-84C512C12ADE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13C4AFAE-30A1-4F32-9920-84C512C12ADE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3B4E2E9-1877-41AA-B979-F982219FD92F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3B4E2E9-1877-41AA-B979-F982219FD92F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3B4E2E9-1877-41AA-B979-F982219FD92F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3B4E2E9-1877-41AA-B979-F982219FD92F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D5A7415-A115-4FB7-BEDA-194981253DCE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D5A7415-A115-4FB7-BEDA-194981253DCE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D5A7415-A115-4FB7-BEDA-194981253DCE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D5A7415-A115-4FB7-BEDA-194981253DCE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CCBB29B3-C46A-4AC8-B704-8B332AFA2C76} = {BD810B4B-FF71-4269-B6F6-0F2E683550F1}
+		{B4F819B6-FD19-40FC-B8C2-98FC5FAE8668} = {CCBB29B3-C46A-4AC8-B704-8B332AFA2C76}
+		{2F464D99-6936-4247-A61E-AD4F3311D709} = {CCBB29B3-C46A-4AC8-B704-8B332AFA2C76}
+		{13C4AFAE-30A1-4F32-9920-84C512C12ADE} = {CCBB29B3-C46A-4AC8-B704-8B332AFA2C76}
+		{E3B4E2E9-1877-41AA-B979-F982219FD92F} = {CCBB29B3-C46A-4AC8-B704-8B332AFA2C76}
+		{4D5A7415-A115-4FB7-BEDA-194981253DCE} = {F3F96E15-D0F4-486F-B2AA-2F802346180C}
+	EndGlobalSection
+EndGlobal

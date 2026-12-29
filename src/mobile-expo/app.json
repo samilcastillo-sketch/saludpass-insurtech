@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "SaludPass",
+    "slug": "saludpass-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "do.saludpass.mobile"
+    },
+    "android": {
+      "package": "do.saludpass.mobile"
+    },
+    "plugins": ["expo-secure-store"]
+  }
+}
